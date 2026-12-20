@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سيكرت سانتا: اسمك هنا 🎁</title>
+<meta name="description" content="خمس أسماء، وهدية لكل واحدة. دوسي على اسمك وشوفي هتجبي هدية لمين.">
+<meta property="og:title" content="سيكرت سانتا: اسمك هنا 🎁">
+<meta property="og:description" content="خمس أسماء، وهدية لكل واحدة.">
+<meta name="theme-color" content="#0E5A52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:22px 16px calc(22px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 12% 8%, #FBE9D7 0%, rgba(251,233,215,0) 46%),
+      radial-gradient(circle at 88% 92%, #DDEDE8 0%, rgba(221,237,232,0) 48%),
+      #FAF5EE;
+    font-family:'Tajawal','Segoe UI',Tahoma,'Geeza Pro',sans-serif;
+    color:#26231F;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+  .card{
+    width:100%;max-width:430px;
+    background:#FFFDFA;
+    border:1px solid #EFE6DA;
+    border-radius:30px;
+    padding:30px 22px 24px;
+    box-shadow:0 18px 50px -18px rgba(38,35,31,.18), 0 2px 6px rgba(38,35,31,.04);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    border-radius:30px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .mark{width:66px;height:66px;margin:0 auto 14px;display:block;color:#0E5A52}
+  .mark svg{width:100%;height:100%;display:block}
+  h1{
+    margin:0 0 6px;
+    font-size:29px;line-height:1.25;font-weight:800;
+    letter-spacing:0;
+  }
+  .subtitle{
+    margin:0 0 16px;
+    font-size:15px;font-weight:500;color:#8A7F70;
+  }
+  .intro{
+    margin:0 0 22px;
+    font-size:14.5px;line-height:1.95;color:#5D574E;font-weight:400;
+  }
+  .names{display:flex;flex-direction:column;gap:10px}
+  .name{
+    appearance:none;width:100%;
+    font-family:inherit;font-size:19px;font-weight:700;color:#26231F;
+    background:#FFFDFA;
+    border:1.5px solid #EADFD0;
+    border-radius:17px;
+    padding:16px 18px;
+    cursor:pointer;
+    transition:transform .12s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    box-shadow:0 1px 0 rgba(38,35,31,.03);
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+  }
+  .name:hover{background:#FFF8F0;border-color:#DCCDB8}
+  .name:active{transform:scale(.985)}
+  .name:focus-visible{outline:2.5px solid #0E5A52;outline-offset:2px}
+  .name[disabled]{cursor:default}
+  .reveal{
+    margin-top:4px;
+    background:linear-gradient(160deg,#12685E 0%,#0E5A52 55%,#0B4A44 100%);
+    color:#fff;
+    border-radius:22px;
+    padding:24px 18px 22px;
+    box-shadow:0 14px 30px -16px rgba(14,90,82,.65);
+    animation:pop .34s cubic-bezier(.2,.9,.25,1.05) both;
+  }
+  @keyframes pop{
+    from{opacity:0;transform:translateY(10px) scale(.97)}
+    to{opacity:1;transform:none}
+  }
+  .reveal .mark{color:#fff;opacity:.9;width:42px;height:42px;margin-bottom:10px}
+  .reveal .lead{font-size:14px;font-weight:500;color:#C9E6DF;margin:0 0 6px}
+  .reveal .who{
+    font-size:40px;line-height:1.25;font-weight:800;margin:0;
+    letter-spacing:0;
+    text-wrap:balance;
+  }
+  .reveal .note{font-size:13px;line-height:1.8;color:#BFDDD6;margin:12px 0 0}
+  .locked{
+    margin:16px 0 0;
+    background:#F5EEE3;
+    border:1.5px dashed #DCCDB8;
+    border-radius:16px;
+    padding:13px 15px;
+    font-size:13.5px;line-height:1.85;color:#6B6255;
+    text-align:center;
+    animation:pop .28s ease both;
+  }
+  .foot{
+    margin:20px 0 0;font-size:11.5px;line-height:1.7;color:#A79C8C;font-weight:500;
+  }
+  [hidden]{display:none !important}
+  @media (max-width:360px){
+    h1{font-size:26px}
+    .reveal .who{font-size:34px}
+    .name{font-size:18px;padding:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="mark" id="mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="25" width="46" height="30" rx="4"/>
+      <path d="M9 36h46"/>
+      <path d="M32 25v30"/>
+      <path d="M32 25c-1.5-6.5-5.5-10-9.8-10C18 15 15 17.6 15 21c0 2.6 2.2 4 5 4h12z"/>
+      <path d="M32 25c1.5-6.5 5.5-10 9.8-10C46 15 49 17.6 49 21c0 2.6-2.2 4-5 4H32z"/>
+    </svg>
+  </div>
+
+  <h1 id="title">سيكرت سانتا</h1>
+  <p class="subtitle" id="subtitle">خمس أسماء، وهدية لكل واحدة</p>
+  <p class="intro" id="intro">دوسي على اسمك، وهتلاقي اسم اللي هتجيبيله هدية.<br>الاسم بيظهر مرة واحدة بس، وبعدها الصفحة بتتقفل على الجهاز ده.</p>
+
+  <div class="names" id="names" role="group" aria-label="اختاري اسمك"></div>
+
+  <section class="reveal" id="reveal" hidden aria-live="polite">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="25" width="46" height="30" rx="4"/>
+        <path d="M9 36h46"/>
+        <path d="M32 25v30"/>
+        <path d="M32 25c-1.5-6.5-5.5-10-9.8-10C18 15 15 17.6 15 21c0 2.6 2.2 4 5 4h12z"/>
+        <path d="M32 25c1.5-6.5 5.5-10 9.8-10C46 15 49 17.6 49 21c0 2.6-2.2 4-5 4H32z"/>
+      </svg>
+    </div>
+    <p class="lead">هديتك رايحة لـ</p>
+    <p class="who" id="who"></p>
+    <p class="note">متقوليهاش لحد، خليها سر بينك وبين نفسك 🤫</p>
+  </section>
+
+  <p class="locked" id="lockedMsg" hidden></p>
+
+  <p class="foot">صفحة واحدة للخمسة · الاسم بيظهر مرة واحدة على كل جهاز</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // كل اسم بيتبعت مخزّن كـ hash، مش الاسم نفسه.
+  var SALT = "ss2026-mariam-5-";
+  var NAMES = ["مريم", "جمانه", "خديجه", "اسراء", "رضوي"];
+  var MAP = {
+    "مريم":  "e31ce96cbd1200ffc0f08e84608887295aa38eb53f28e71e7cfc7e081842ebbe",
+    "جمانه":  "6e9e3b1c47bb7da67c91dfb23ddb682573731f66ca242e5bf3191ae4f585a888",
+    "خديجه":  "94b8304c817a93fdc591ab77b98dd3d1a8eb2783bdafdd1458a2887000a0c74b",
+    "اسراء":  "b77f6ffed6e550d7479297471a770c65f047b1fbe0fc46e348685cee65ace575",
+    "رضوي":  "0122ddd2991280e06f98f0b7adaa88caea8af95f63c744800aa69afeeefbee35"
+  };
+
+  var KEY = "ss2026.revealed.v1";
+  var LOCKED_TEXT = "انتي شفتي اسمك خلاص. اقفلي الصفحة، ومش هينفع تفتحي اسم تاني هنا.";
+
+  var titleEl = document.getElementById("title");
+  var subtitleEl = document.getElementById("subtitle");
+  var introEl = document.getElementById("intro");
+  var namesEl = document.getElementById("names");
+  var revealEl = document.getElementById("reveal");
+  var whoEl = document.getElementById("who");
+  var lockedEl = document.getElementById("lockedMsg");
+  var markEl = document.getElementById("mark");
+
+  var sessionLocked = false;
+  var busy = false;
+
+  function storageHas() {
+    try { return window.localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+  }
+  function cookieHas() {
+    try {
+      return document.cookie.split(";").some(function (c) {
+        return c.trim() === KEY + "=1";
+      });
+    } catch (e) { return false; }
+  }
+  function isLocked() {
+    return sessionLocked || storageHas() || cookieHas();
+  }
+  function setLocked() {
+    sessionLocked = true;
+    try { window.localStorage.setItem(KEY, "1"); } catch (e) {}
+    try {
+      var secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = KEY + "=1; max-age=31536000; path=/; SameSite=Lax" + secure;
+    } catch (e) {}
+  }
+
+  function sha256(text) {
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
+      return Promise.reject(new Error("no-crypto"));
+    }
+    var bytes = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+      var out = "";
+      var view = new Uint8Array(buf);
+      for (var i = 0; i < view.length; i++) {
+        out += view[i].toString(16).padStart(2, "0");
+      }
+      return out;
+    });
+  }
+
+  function findReceiver(giver) {
+    var target = MAP[giver];
+    var candidates = NAMES.slice();
+    return candidates.reduce(function (chain, name) {
+      return chain.then(function (found) {
+        if (found) return found;
+        return sha256(SALT + name).then(function (h) {
+          return h === target ? name : null;
+        });
+      });
+    }, Promise.resolve(null));
+  }
+
+  function buildNames() {
+    namesEl.innerHTML = "";
+    NAMES.forEach(function (name) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "name";
+      btn.textContent = name;
+      btn.setAttribute("data-name", name);
+      btn.addEventListener("click", function () { choose(name); });
+      namesEl.appendChild(btn);
+    });
+  }
+
+  function showLockedNotice() {
+    lockedEl.textContent = LOCKED_TEXT;
+    lockedEl.hidden = false;
+  }
+
+  function renderLocked() {
+    titleEl.textContent = "شفتي اسمك خلاص";
+    subtitleEl.textContent = "مش هينفع تفتحي اسم تاني على الجهاز ده";
+    introEl.hidden = true;
+    revealEl.hidden = true;
+    showLockedNotice();
+    markEl.style.opacity = ".55";
+  }
+
+  function showReveal(name) {
+    titleEl.textContent = "شفتي اسمك خلاص";
+    subtitleEl.textContent = "الصفحة قفلت على الجهاز ده";
+    introEl.hidden = true;
+    whoEl.textContent = name;
+    revealEl.hidden = false;
+    lockedEl.textContent = "لو قفلتي الصفحة وفتحتيها تاني هتلاقيها زي ما هي. الاسم مش هيظهر تاني غير لو مسحتي بيانات المتصفح.";
+    lockedEl.hidden = false;
+  }
+
+  function choose(giver) {
+    if (busy) return;
+    if (isLocked()) {
+      renderLocked();
+      return;
+    }
+    busy = true;
+    var btns = namesEl.querySelectorAll(".name");
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+
+    findReceiver(giver).then(function (receiver) {
+      busy = false;
+      if (!receiver) {
+        // احتياطي: لا نكشف أي شيء لو حصل خطأ
+        for (var j = 0; j < btns.length; j++) btns[j].disabled = false;
+        return;
+      }
+      setLocked();
+      showReveal(receiver);
+      for (var k = 0; k < btns.length; k++) btns[k].disabled = true;
+    }).catch(function () {
+      busy = false;
+      for (var j = 0; j < btns.length; j++) btns[j].disabled = false;
+      lockedEl.textContent = "المتصفح ده مش بيسمح للصفحة تشتغل صح. جربي تفتحي اللينك من متصفح تاني.";
+      lockedEl.hidden = false;
+    });
+  }
+
+  buildNames();
+  if (isLocked()) renderLocked();
+})();
+</script>
+</body>
+</html>
